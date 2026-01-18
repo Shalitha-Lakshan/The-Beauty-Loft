@@ -1,0 +1,188 @@
+<?php
+include('config.php');
+session_start();
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $password = mysqli_real_escape_string($conn, $_POST['password']);
+
+    // Query to check if user exists
+    $sql = "SELECT * FROM users WHERE email = '$email' AND password = '$password'";
+    $result = $conn->query($sql);
+
+    if ($result->num_rows > 0) {
+        // User exists
+        $user = $result->fetch_assoc();
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['fullName'] = $user['FullName'];
+        header("Location: dashboard.php"); // Redirect to a dashboard or homepage
+        exit();
+    } else {
+        // Invalid login
+        $_SESSION['error'] = "Invalid email or password!";
+        header("Location: login.php");
+        exit();
+    }
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>The Beauty Loft</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:500,600,700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+     <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/aos.css">
+
+    <link rel="stylesheet" href="css/ionicons.min.css">
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+    
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/icomoon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/favicon.png">
+		
+		
+		<link rel="stylesheet" href="css/nice-select.css">
+		
+        <link rel="stylesheet" href="css/font-awesome.min.css">
+		
+        <link rel="stylesheet" href="css/icofont.css">
+		
+		<link rel="stylesheet" href="css/slicknav.min.css">
+		
+        <link rel="stylesheet" href="css/owl-carousel.css">
+		
+		<link rel="stylesheet" href="css/datepicker.css">
+		
+        <link rel="stylesheet" href="css/animate.min.css">
+		
+        <link rel="stylesheet" href="css/normalize.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/login_css.css">
+        
+		
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+      <div class="container">
+          <a class="navbar-brand" href="index.html"><span class="flaticon-scissors-in-a-hair-salon-badge"></span>The Beauty Loft</a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span> Menu
+          </button>
+  
+          <div class="collapse navbar-collapse" id="ftco-nav">
+              <ul class="navbar-nav ml-auto">
+                  <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                  <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                  <li class="nav-item dropdown">
+                      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          Product <i class="fa fa-caret-down"></i>
+                      </a>
+                      <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                         <li> <a class="dropdown-item" href="./product_makeup.html">makeup</a></li>
+                          <li><a class="dropdown-item" href="./Product_Nails.html">Nails</a></li>
+                          <li><a class="dropdown-item" href="./product_skin.html">Skin</a></li>
+                          <li><a class="dropdown-item" href="./tools.html">Tools</a></li>
+                      </ul>
+                  </li>
+                  <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                  <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                  <li class="nav-item"><a href="login.php" class="nav-link">Login</a></li>
+              </ul>
+          </div>
+      </div>
+  </nav>
+<!-- END nav -->
+
+<section class="hero-wrap js-fullheight" style="background-image: url(images/baner.jpg);" data-steller-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text js-fullheight justify-content-center align-items-center">
+      <div class="col-lg-12 ftco-animate d-flex align-items-center">
+        <div class="text text-center">
+          <span class="subheading">Welcome to my salon</span>
+          <h1 class="mb-4">We are professional care for your Beauty</h1>
+        
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Login Form -->
+<div class="container_login">
+    <form id="login-form" action="login.php" method="post">
+        <h1 class="input-box">Login</h1>
+
+        <!-- Display error message -->
+        <?php if (isset($_SESSION['error'])) { ?>
+            <div class="alert alert-danger">
+                <?php 
+                    echo $_SESSION['error']; 
+                    unset($_SESSION['error']); 
+                ?>
+            </div>
+        <?php } ?>
+
+        <section class="input-box">
+            <input type="email" name="email" placeholder="Email" required>
+            <i class='bx bxs-user'></i>
+        </section>
+
+        <section class="input-box">
+            <input type="password" name="password" placeholder="Password" required>
+            <i class='bx bxs-lock-alt'></i>
+        </section>
+
+        <button class="login-button" type="submit">Login</button>
+
+        <h5 class="dont-have-an-account">
+            Don't have an account?
+            <a href="register.php"><b>Register</b></a>
+        </h5>
+    </form>
+</div>
+
+		
+  
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/jquery-migrate-3.0.1.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/jquery.easing.1.3.js"></script>
+  <script src="js/jquery.waypoints.min.js"></script>
+  <script src="js/jquery.stellar.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/jquery.animateNumber.min.js"></script>
+  <script src="js/bootstrap-datepicker.js"></script>
+  <script src="js/jquery.timepicker.min.js"></script>
+  <script src="js/scrollax.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="js/google-map.js"></script>
+  <script src="js/main.js"></script>
+    
+  </body>
+</html>

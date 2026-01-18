@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+
+        body {
+            background-color: #f9f9f9;
+            position: relative;
+            padding: 20px;
+            color: #333;
+        }
+
+
+        .service-item {
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid #fd7e14;
+            margin: 5px;
+            text-align: center;
+        }
+        .service-item:hover {
+            background-color: #fd7e14;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Book Your Appointment</h2>
+        <div class="row mt-4">
+            <!-- Services Section -->
+            <div class="col-md-12">
+                <h4>Choose a Service:</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="service-item" data-service="Keratin Treatment">Keratin Treatment</div>
+                        <div class="service-item" data-service="Hair Coloring">Hair Coloring</div>
+                        <div class="service-item" data-service="Hair Straightening">Hair Straightening</div>
+                        <div class="service-item" data-service="Hair Curly">Hair Curly</div>
+                        <div class="service-item" data-service="Hair Spa">Hair Spa</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="service-item" data-service="Manicure">Manicure</div>
+                        <div class="service-item" data-service="Pedicure">Pedicure</div>
+                        <div class="service-item" data-service="Nail Coloring">Nail Coloring</div>
+                        <div class="service-item" data-service="Nail Art">Nail Art</div>
+                        <div class="service-item" data-service="Nail Cut">Nail Cut</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="service-item" data-service="Makeup">Makeup</div>
+                        <div class="service-item" data-service="Professional Makeup">Professional Makeup</div>
+                        <div class="service-item" data-service="Blush On">Blush On</div>
+                        <div class="service-item" data-service="Facial Massage">Facial Massage</div>
+                        <div class="service-item" data-service="Facial Spa">Facial Spa</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="service-item" data-service="Massage">Massage</div>
+                        <div class="service-item" data-service="Foot Spa">Foot Spa</div>
+                        <div class="service-item" data-service="Body Spa">Body Spa</div>
+                        <div class="service-item" data-service="Relaxing">Relaxing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment Form -->
+        <form id="appointmentForm" class="mt-4" action="submit_appointment.php" method="POST">
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="text" class="form-control" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="serviceType">Service Type:</label>
+                <input type="text" class="form-control" id="serviceType" name="serviceType" readonly required>
+            </div>
+            <div class="form-group">
+                <label for="appointmentDate">Appointment Date:</label>
+                <input type="date" class="form-control" id="appointmentDate" name="appointmentDate" required>
+            </div>
+            <button type="submit" class="btn btn-warning">Book Appointment</button>
+
+        </form>
+    </div>
+
+    <!-- JavaScript to handle dynamic service selection -->
+    <script>
+        $(document).ready(function() {
+            $('.service-item').click(function() {
+                // Get the service name from the clicked item
+                var service = $(this).data('service');
+                // Set the service name in the Service Type input box
+                $('#serviceType').val(service);
+            });
+        });
+    </script>
+</body>
+</html>
